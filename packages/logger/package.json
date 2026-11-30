@@ -24,7 +24,7 @@
     "test": "vitest run"
   },
   "dependencies": {
-    "evlog": "^2.35.1"
+    "evlog": "^2.37.1"
   },
   "devDependencies": {
     "@types/node": "catalog:",

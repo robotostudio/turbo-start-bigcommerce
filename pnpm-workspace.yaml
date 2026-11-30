@@ -11,7 +11,7 @@ catalog:
   "@types/node": ^26.6.6
   "@types/react": ^19.3.0
   "@types/react-dom": ^19.3.0
-  lucide-react: ^1.73.0
+  lucide-react: ^1.77.0
   next-themes: ^0.4.6
   react: ^19.3.0
   react-dom: ^19.3.0
@@ -49,7 +49,7 @@ overrides:
   # @sanity/cli 7 -> @sanity/workbench-cli 1.x -> @module-federation/vite 1.20.1.
   # Remove once sanity is past 6.9.1 (@sanity/cli 8 -> dts-plugin 2.9.3, which
   # pins 7.30.1).
-  "@module-federation/dts-plugin>undici": ^7.30.1
+  "@module-federation/dts-plugin>undici": ^7.30.2
   # GHSA-8238-w5pm-2374, GHSA-j5f4-cc29-5x44, GHSA-rcw4-f5rp-g42v,
   # GHSA-7q85-xj36-vmfc (high). Same parent, pins 0.6.0; remove with the
   # undici entry above.
