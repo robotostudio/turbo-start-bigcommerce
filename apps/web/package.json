@@ -17,12 +17,12 @@
   },
   "dependencies": {
     "@number-flow/react": "^0.6.2",
-    "@portabletext/markdown": "^2.9.6",
+    "@portabletext/markdown": "^2.9.7",
     "@sanity/client": "catalog:",
     "@sanity/image-url": "^2.2.0",
-    "@sanity/mutate": "^0.18.2",
+    "@sanity/mutate": "^0.18.4",
     "@sanity/visual-editing": "^6.1.1",
-    "@tanstack/react-query": "^5.108.3",
+    "@tanstack/react-query": "^5.108.4",
     "@workspace/env": "workspace:*",
     "@workspace/logger": "workspace:*",
     "@workspace/sanity": "workspace:*",
@@ -30,7 +30,7 @@
     "@workspace/ui": "workspace:*",
     "fuse.js": "^7.5.0",
     "geist": "^1.9.2",
-    "gql.tada": "^1.11.5",
+    "gql.tada": "^1.11.6",
     "graphql": "^17.1.0",
     "lucide-react": "catalog:",
     "motion": "^13.5.1",
@@ -53,7 +53,7 @@
     "@types/react-dom": "catalog:",
     "@types/sanitize-html": "^2.16.2",
     "@workspace/typescript-config": "workspace:*",
-    "baseline-browser-mapping": "^2.11.39",
+    "baseline-browser-mapping": "^2.11.41",
     "tsx": "^4.23.15",
     "vitest": "catalog:"
   }
