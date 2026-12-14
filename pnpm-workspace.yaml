@@ -11,7 +11,7 @@ catalog:
   "@types/node": ^26.6.11
   "@types/react": ^19.3.3
   "@types/react-dom": ^19.3.0
-  lucide-react: ^1.84.0
+  lucide-react: ^1.88.0
   next-themes: ^0.4.6
   react: ^19.3.0
   react-dom: ^19.3.0
@@ -40,7 +40,7 @@ overrides:
   # GHSA-52cp-r559-cp3m, GHSA-5p4m-2wfm-xmqj, GHSA-2883-xcg3-v3hh (high).
   # @vercel/frameworks pins 3.13.1 up to its latest (3.35.0); @sanity/cli pins
   # @vercel/frameworks 3.29.0. Remove once @vercel/frameworks pins >=3.15.2.
-  "@vercel/frameworks>js-yaml": ^3.15.2
+  "@vercel/frameworks>js-yaml": ^3.15.3
   # GHSA-7w5x-hrqm-74c2 (high). Same parent, pins 1.5.2. Remove once
   # @vercel/frameworks pins >=1.9.0.
   "@vercel/frameworks>smol-toml": ^1.9.1
@@ -49,7 +49,7 @@ overrides:
   # @sanity/cli 7 -> @sanity/workbench-cli 1.x -> @module-federation/vite 1.20.1.
   # Remove once sanity is past 6.9.1 (@sanity/cli 8 -> dts-plugin 2.9.3, which
   # pins 7.30.1).
-  "@module-federation/dts-plugin>undici": ^7.30.2
+  "@module-federation/dts-plugin>undici": ^7.30.5
   # GHSA-8238-w5pm-2374, GHSA-j5f4-cc29-5x44, GHSA-rcw4-f5rp-g42v,
   # GHSA-7q85-xj36-vmfc (high). Same parent, pins 0.6.0; remove with the
   # undici entry above.
