@@ -29,11 +29,11 @@
     "@workspace/env": "workspace:*"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.6.9",
-    "@playwright/test": "^1.65.1",
+    "@biomejs/biome": "2.6.10",
+    "@playwright/test": "^1.65.2",
     "@workspace/typescript-config": "workspace:*",
     "tsx": "^4.23.15",
-    "turbo": "^2.11.13",
+    "turbo": "^2.11.14",
     "typescript": "catalog:"
   },
   "packageManager": "pnpm@11.24.0",
