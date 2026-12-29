@@ -2,10 +2,10 @@ import "server-only";
 
 import { Logger } from "@workspace/logger";
 
+import type { FeaturedCards } from "@/components/pagebuilder-data";
 import { getNewestProductIds } from "@/lib/bigcommerce/featured";
 import { productToCardProps } from "@/lib/bigcommerce/product-card";
 import { getProductDetail, getProductDetailById } from "./fetch-product";
-import type { ProductCardProps } from "./product-card";
 
 /** How many products a Featured Products block falls back to. */
 const FEATURED_FALLBACK_COUNT = 4;
@@ -33,12 +33,6 @@ function warnOnce(unresolved: string[]) {
     `Featured Products dropped picks that resolve to no product: ${fresh.map((handle) => JSON.stringify(handle)).join(", ")}. Each one is hidden, deleted or moved in BigCommerce, or is not a bare product handle.`
   );
 }
-
-export type FeaturedCards = {
-  cards: ProductCardProps[];
-  /** Picked handles that resolved to no product. An outage is not one. */
-  unresolved: string[];
-};
 
 /**
  * Cards for one Featured Products block.

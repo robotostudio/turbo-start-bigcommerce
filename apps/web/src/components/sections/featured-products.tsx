@@ -8,11 +8,11 @@ import Link from "next/link";
 import { useIsPresentationTool } from "next-sanity/hooks";
 import { useEffect } from "react";
 
-import type { FeaturedProductsSeed } from "@/components/pagebuilder-data";
-import {
-  ProductCard,
-  type ProductCardProps,
-} from "@/components/product/product-card";
+import type {
+  FeaturedCards,
+  FeaturedProductsSeed,
+} from "@/components/pagebuilder-data";
+import { ProductCard } from "@/components/product/product-card";
 
 const logger = new Logger("featured-products");
 
@@ -44,7 +44,7 @@ type FeaturedProductsProps = {
 };
 
 /** `unresolved` is absent on seeded data; the refetch on mount brings it. */
-type FeaturedCardsData = { cards: ProductCardProps[]; unresolved?: string[] };
+type FeaturedCardsData = Pick<FeaturedCards, "cards"> & Partial<FeaturedCards>;
 
 /**
  * One card's worth of skeleton, shaped like what ProductCard actually renders:

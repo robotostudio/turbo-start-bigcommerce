@@ -19,6 +19,13 @@ import type { ProductCardProps } from "./product/product-card";
  * `collection-products.tsx` documents. Consumers must compare before they seed.
  */
 
+/** What `featuredCards()` returns and `/api/featured-products/cards` serves. */
+export type FeaturedCards = {
+  cards: ProductCardProps[];
+  /** Picked handles that resolved to no product. An outage is not one. */
+  unresolved: string[];
+};
+
 export type FeaturedProductsSeed = {
   readonly _type: "featuredProducts";
   /**
