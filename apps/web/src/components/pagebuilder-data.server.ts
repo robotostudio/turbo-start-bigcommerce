@@ -34,7 +34,7 @@ async function resolveFeaturedProducts(
   const cards = await fetchOrFallback<FeaturedProductsSeed["cards"] | null>(
     `featured products for block ${block._key}`,
     "that block ships skeletons and resolves its products from the browser",
-    () => featuredCards(handles.map(toPath)),
+    async () => (await featuredCards(handles.map(toPath))).cards,
     null
   );
 

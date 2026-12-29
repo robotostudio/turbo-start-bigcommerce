@@ -5,6 +5,7 @@ import { Logger } from "@workspace/logger";
 import { Button } from "@workspace/ui/components/button";
 import { Skeleton } from "@workspace/ui/components/skeleton";
 import Link from "next/link";
+import { useIsPresentationTool } from "next-sanity/hooks";
 import { useEffect } from "react";
 
 import type { FeaturedProductsSeed } from "@/components/pagebuilder-data";
@@ -42,6 +43,9 @@ type FeaturedProductsProps = {
   seed?: FeaturedProductsSeed;
 };
 
+/** `unresolved` is absent on seeded data; the refetch on mount brings it. */
+type FeaturedCardsData = { cards: ProductCardProps[]; unresolved?: string[] };
+
 /**
  * One card's worth of skeleton, shaped like what ProductCard actually renders:
  * the aspect-56/75 image, then the vendor eyebrow (text-xs, 18px), title
@@ -62,6 +66,44 @@ function CardSkeleton() {
         </div>
         <Skeleton className="h-6 w-1/4" />
       </div>
+    </div>
+  );
+}
+
+/**
+ * Tells an editor in preview which picks the row dropped: handles with no
+ * product behind them, and references whose Sanity document is gone, which
+ * leave no name to print. Renders nothing for a visitor.
+ */
+function DroppedPicksNotice({
+  productHandles,
+  products,
+  unresolved = [],
+}: Pick<FeaturedProductsProps, "productHandles" | "products"> & {
+  unresolved?: string[];
+}) {
+  // Null until `<VisualEditing />` mounts, which the root layout does in draft
+  // mode only. It keeps the check in the browser, so public pages stay static.
+  const isPreview = useIsPresentationTool() !== null;
+  const resolved = productHandles?.length ?? 0;
+  // `_ref` skips an array item the editor has added but not filled in yet.
+  const picks = (products ?? []).filter(
+    (pick) => (pick as { _ref?: string } | null)?._ref
+  ).length;
+  const dangling = productHandles ? Math.max(0, picks - resolved) : 0;
+  const dropped = unresolved.length + dangling;
+
+  if (!isPreview || dropped === 0) return null;
+
+  const names = [...unresolved, ...(dangling ? [`${dangling} deleted`] : [])];
+  return (
+    <div className="site-container pt-8">
+      <p
+        className="break-words rounded-md border border-amber-300 bg-amber-50 px-4 py-2 text-amber-950 text-sm dark:border-amber-800 dark:bg-amber-950 dark:text-amber-100"
+        role="status"
+      >
+        {`Preview only: ${dropped} of ${resolved + dangling} picks not shown (${names.join(", ")})`}
+      </p>
     </div>
   );
 }
@@ -90,14 +132,13 @@ export function FeaturedProducts({
     productHandles.length === 0 &&
     (products?.length ?? 0) > 0;
 
-  const { data: cards, isPending } = useQuery({
+  const { data, isPending } = useQuery<FeaturedCardsData>({
     queryKey: ["featured-products-cards", handleKey],
     queryFn: async () => {
       const query = handles.length > 0 ? `?handles=${handles.join(",")}` : "";
       const res = await fetch(`/api/featured-products/cards${query}`);
       if (!res.ok) throw new Error("Failed to load featured products");
-      const data: { cards: ProductCardProps[] } = await res.json();
-      return data.cards;
+      return res.json();
     },
     enabled: !picksAllDangled,
     // Only seed the key the server actually answered. The seed is built from
@@ -108,11 +149,20 @@ export function FeaturedProducts({
     // staleTime stays at the default so React Query still revalidates on mount.
     initialData:
       seed !== undefined && seed.queryKey === handleKey
-        ? seed.cards
+        ? { cards: seed.cards }
         : undefined,
   });
+  const cards = data?.cards;
 
-  // Nothing on screen either way, so the editor is the one who has to be told.
+  const notice = (
+    <DroppedPicksNotice
+      unresolved={data?.unresolved}
+      productHandles={productHandles}
+      products={products}
+    />
+  );
+
+  // A visitor sees nothing either way, so the editor has to be told.
   useEffect(() => {
     if (picksAllDangled) {
       logger.warn(
@@ -123,7 +173,7 @@ export function FeaturedProducts({
 
   // Showing an editor four products they did not choose is worse than showing
   // none — the same call `exploreCategories` and `featured-cards.ts` made.
-  if (picksAllDangled) return null;
+  if (picksAllDangled) return notice;
 
   // Gated on isPending, not cards.length: a block whose handles all fail must
   // render nothing, not a skeleton that never resolves (the ROB-2561 scenario).
@@ -131,34 +181,37 @@ export function FeaturedProducts({
   // the query, so an empty seed is "resolved to nothing" and falls through to
   // null here, while an absent seed leaves isPending true and the skeletons are
   // still an honest description of a fetch that is genuinely in flight.
-  if (!isPending && !cards?.length) return null;
+  if (!isPending && !cards?.length) return notice;
 
   const skeletonCount =
     handles.length > 0 ? handles.length : FALLBACK_SKELETON_COUNT;
 
   return (
-    <section className="site-container py-12 md:py-20">
-      <div className="mb-8 flex items-end justify-between">
-        <h2
-          className="font-medium text-3xl tracking-tight md:text-4xl"
-          data-inline-edit
-        >
-          {heading || "Featured Products"}
-        </h2>
-        <Button asChild size="sm" variant="default">
-          <Link href="/collections/all-products">Shop All</Link>
-        </Button>
-      </div>
+    <>
+      {notice}
+      <section className="site-container py-12 md:py-20">
+        <div className="mb-8 flex items-end justify-between">
+          <h2
+            className="font-medium text-3xl tracking-tight md:text-4xl"
+            data-inline-edit
+          >
+            {heading || "Featured Products"}
+          </h2>
+          <Button asChild size="sm" variant="default">
+            <Link href="/collections/all-products">Shop All</Link>
+          </Button>
+        </div>
 
-      <div className="grid grid-cols-2 gap-1 md:grid-cols-4">
-        {isPending
-          ? Array.from({ length: skeletonCount }, (_, index) => (
-              <CardSkeleton key={index.toString()} />
-            ))
-          : (cards ?? []).map((product) => (
-              <ProductCard key={product.slug} {...product} />
-            ))}
-      </div>
-    </section>
+        <div className="grid grid-cols-2 gap-1 md:grid-cols-4">
+          {isPending
+            ? Array.from({ length: skeletonCount }, (_, index) => (
+                <CardSkeleton key={index.toString()} />
+              ))
+            : (cards ?? []).map((product) => (
+                <ProductCard key={product.slug} {...product} />
+              ))}
+        </div>
+      </section>
+    </>
   );
 }
