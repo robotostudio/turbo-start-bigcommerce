@@ -1,4 +1,5 @@
 import { type NextRequest, NextResponse } from "next/server";
+import { stegaClean } from "next-sanity";
 
 import { featuredCards } from "@/components/product/featured-cards";
 
@@ -16,12 +17,15 @@ import { featuredCards } from "@/components/product/featured-cards";
  * its card, linking to a page that had already started 404ing. The category grid
  * never had that problem because it refetches on mount; this gives the block the
  * same treatment.
+ *
+ * `unresolved` names the handles that resolved to no product, for the notice the
+ * block shows an editor in preview.
  */
 export async function GET(request: NextRequest) {
   const handles = (request.nextUrl.searchParams.get("handles") ?? "")
     .split(",")
-    .map((handle) => handle.trim())
+    .map((handle) => stegaClean(handle).trim())
     .filter(Boolean);
 
-  return NextResponse.json({ cards: await featuredCards(handles) });
+  return NextResponse.json(await featuredCards(handles));
 }

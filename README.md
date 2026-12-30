@@ -414,7 +414,7 @@ Which way it goes depends on something the block does not show the editor.
 - **Products picked in the Studio.** Each handle is resolved on its own, and one that no longer resolves drops out. Pick four, hide one, get a three-card row.
 - **No products picked.** The block falls back to the newest four products, that read re-runs against the live catalog, and whatever is next gets promoted. Pick none, hide one, get four cards containing a product nobody chose.
 
-Neither is wrong, and neither is guessable from the block. Server and client agree in both cases; they call the same `featuredCards()`.
+Neither is wrong, and neither is guessable from the published page. For dropped picks there are two places to look: the block shows a notice in preview, and the server log has a `FeaturedCards` warning naming each handle that resolved to nothing. The fallback says nothing, because nobody picked those products. Server and client agree in both cases; they call the same `featuredCards()`.
 
 The fallback row can also show three cards for a few seconds before settling back to four. It resolves in two reads — the newest four ids, then a detail read per id — so if the detail read expires from BigCommerce's cache before the id list does, the list still names the hidden product and the detail for it comes back empty. Seen once across three attempts. If you catch it, wait and reload rather than chasing it.
 
