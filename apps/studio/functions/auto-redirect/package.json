@@ -4,7 +4,7 @@
   "main": "index.ts",
   "dependencies": {
     "@sanity/client": "^7.28.0",
-    "@sanity/functions": "^1.12.1",
-    "evlog": "2.39.0"
+    "@sanity/functions": "^1.13.0",
+    "evlog": "2.41.0"
   }
 }
